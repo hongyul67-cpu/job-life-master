@@ -59,17 +59,17 @@ var FIGS = (function () {
   return {
 
   /* ─────────── Ⅰ 일과 직업생활 ─────────── */
-  three: { cards: ['바람직한 직업의 3요소'],
-    cap: '바람직한 직업의 3요소 — 경제성 · 윤리성 · 자아실현',
+  three: { cards: ['직업으로 인정되는 3가지 요건'],
+    cap: '직업으로 인정되는 3가지 요건 — 경제성 · 계속성(지속성) · 윤리성 (2022 교과서)',
     draw: function () {
       var s = F.poly([[240, 70], [95, 228], [385, 228]], { close: 1, fill: '#f8fafc', c: C.grayM, w: 2 });
-      s += t(240, 168, '바람직한', { a: 'm', b: 1, size: 17 }) + t(240, 192, '직업', { a: 'm', b: 1, size: 17 });
+      s += t(240, 168, '직업으로', { a: 'm', b: 1, size: 17 }) + t(240, 192, '인정', { a: 'm', b: 1, size: 17 });
       s += circle(240, 64, 46, { fill: C.orangeL, c: C.orange, w: 2 }) +
-        t(240, 56, '자아실현', { a: 'm', b: 1, c: C.orange, ans: 1 }) + t(240, 80, '성취감 · 보람', { a: 'm', size: 13, c: C.sub });
+        t(240, 56, '계속성', { a: 'm', b: 1, c: C.orange, ans: 1 }) + t(240, 80, '오래 이어서 함', { a: 'm', size: 13, c: C.sub });
       s += circle(95, 228, 46, { fill: C.blueL, c: C.blue, w: 2 }) +
-        t(95, 220, '경제성', { a: 'm', b: 1, c: C.blue, ans: 1 }) + t(95, 244, '생계유지', { a: 'm', size: 13, c: C.sub });
+        t(95, 220, '경제성', { a: 'm', b: 1, c: C.blue, ans: 1 }) + t(95, 244, '보수 · 생계', { a: 'm', size: 13, c: C.sub });
       s += circle(385, 228, 46, { fill: C.greenL, c: C.green, w: 2 }) +
-        t(385, 220, '윤리성', { a: 'm', b: 1, c: C.green, ans: 1 }) + t(385, 244, '사회 기여', { a: 'm', size: 13, c: C.sub });
+        t(385, 220, '윤리성', { a: 'm', b: 1, c: C.green, ans: 1 }) + t(385, 244, '불법 활동 ✕', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 290, s);
     } },
 
@@ -117,7 +117,7 @@ var FIGS = (function () {
   life: { cards: ['생애 발달 5단계'],
     cap: '생애 발달 5단계 — 성장기 → 탐색기 → 확립기 → 유지기 → 쇠퇴기 (막대 높이는 개념)',
     draw: function () {
-      var st = [['성장기', '1~14세', 40], ['탐색기', '15~24세', 72], ['확립기', '25~44세', 112], ['유지기', '45~65세', 124], ['쇠퇴기', '65세~', 74]];
+      var st = [['성장기', '1~14세', 40], ['탐색기', '15~24세', 72], ['확립기', '25~44세', 112], ['유지기', '45~64세', 124], ['쇠퇴기', '65세~', 74]];
       var s = line(20, 200, 460, 200, { c: C.grayM, w: 1.6 });
       st.forEach(function (d, i) {
         var cx = 64 + i * 88, now = i === 1;
@@ -368,26 +368,28 @@ var FIGS = (function () {
     } },
 
   startup: { cards: ['창업이란'],
-    cap: '창업의 3요소 — 창업자 · 아이템 · 자본 (가장 중요한 것은 창업자)',
+    cap: '창업의 4요소(2022 교과서) — 창업자 · 아이템 · 자금 · 입지 (가장 중요한 것은 창업자)',
     draw: function () {
-      var s = line(170, 140, 330, 84, { c: C.grayM, w: 1.6 }) + line(170, 140, 330, 206, { c: C.grayM, w: 1.6 }) +
-        line(330, 84, 330, 206, { c: C.grayM, w: 1.6, dash: '5 4' });
-      s += circle(160, 144, 82, { fill: C.blueL, c: C.blue, w: 2.4 }) + person(160, 132, 1.1, C.blue, '#fff') +
-        t(160, 158, '창업자', { a: 'm', b: 1, size: 19, c: C.blue, ans: 1 }) + t(160, 184, '의지 · 가장 중요', { a: 'm', size: 13, c: C.sub });
-      s += circle(356, 78, 56, { fill: C.orangeL, c: C.orange, w: 2 }) +
-        t(356, 68, '아이템', { a: 'm', b: 1, size: 17, c: C.orange }) + t(356, 92, '차별화 · 내 적성', { a: 'm', size: 13, c: C.sub });
-      s += circle(356, 212, 56, { fill: C.greenL, c: C.green, w: 2 }) +
-        t(356, 202, '자본', { a: 'm', b: 1, size: 17, c: C.green, ans: 1 }) + t(356, 226, '무리한 대출 ✕', { a: 'm', size: 13, c: C.red, ans: 1 });
-      return F.svg(480, 280, s);
+      var s = '';
+      [56, 150, 244].forEach(function (y) { s += line(200, 150, 318, y, { c: C.grayM, w: 1.6 }); });
+      s += circle(130, 150, 78, { fill: C.blueL, c: C.blue, w: 2.4 }) + person(130, 138, 1.1, C.blue, '#fff') +
+        t(130, 164, '창업자', { a: 'm', b: 1, size: 19, c: C.blue, ans: 1 }) + t(130, 190, '의지 · 가장 중요', { a: 'm', size: 13, c: C.sub });
+      s += circle(362, 56, 44, { fill: C.orangeL, c: C.orange, w: 2 }) +
+        t(362, 50, '아이템', { a: 'm', b: 1, size: 17, c: C.orange }) + t(362, 72, '차별화 · 내 적성', { a: 'm', size: 12, c: C.sub });
+      s += circle(362, 150, 44, { fill: C.greenL, c: C.green, w: 2 }) +
+        t(362, 144, '자금', { a: 'm', b: 1, size: 17, c: C.green, ans: 1 }) + t(362, 166, '무리한 대출 ✕', { a: 'm', size: 12, c: C.red, ans: 1 });
+      s += circle(362, 244, 44, { fill: C.purpleL, c: C.purple, w: 2 }) +
+        t(362, 238, '입지', { a: 'm', b: 1, size: 17, c: C.purple }) + t(362, 260, '가게 · 사무실 자리', { a: 'm', size: 12, c: C.sub });
+      return F.svg(480, 296, s);
     } },
 
   /* ─────────── Ⅴ 근로관계와 산업 안전 ─────────── */
-  labor3: { cards: ['노동 3권'],
-    cap: '노동 3권 (헌법 제33조) — 단결권 · 단체교섭권 · 단체행동권',
+  labor3: { cards: ['근로 3권'],
+    cap: '근로 3권(노동 3권, 헌법 제33조) — 단결권 · 단체 교섭권 · 단체 행동권',
     draw: function () {
       var s = F.poly([[40, 72], [240, 18], [440, 72]], { close: 1, fill: C.blueL, c: C.blue, w: 2 }) +
-        t(240, 56, '노동 3권 · 헌법 제33조', { a: 'm', b: 1, size: 16, c: C.blue });
-      [['단결권', '노동조합을', '만들 권리'], ['단체교섭권', '대등하게', '협상할 권리'], ['단체행동권', '단체로 행동', '(예: 파업)']].forEach(function (d, i) {
+        t(240, 56, '근로 3권(노동 3권) · 헌법 제33조', { a: 'm', b: 1, size: 16, c: C.blue });
+      [['단결권', '노동조합을', '만들 권리'], ['단체 교섭권', '대등하게', '협상할 권리'], ['단체 행동권', '단체로 행동', '(예: 파업)']].forEach(function (d, i) {
         var x = 52 + i * 132;
         s += box(x, 80, 112, 132, { fill: '#fff', c: C.blue, r: 4, w: 2 });
         s += t(x + 56, 104, d[0], { a: 'm', b: 1, size: 16, ans: 1 }) + t(x + 56, 150, d[1], { a: 'm', size: 13, c: C.sub }) +
@@ -448,7 +450,7 @@ var FIGS = (function () {
       var s = person(56, 92, 1, C.blue, C.blueL) + t(56, 112, '구직자', { a: 'm', size: 15, b: 1 });
       s += building(392, 34, 64, 60, C.green, C.greenL) + t(424, 112, '기업', { a: 'm', size: 15, b: 1 });
       s += box(156, 44, 168, 56, { fill: C.orangeL, c: C.orange, r: 12 });
-      s += t(240, 62, '고용 서비스', { a: 'm', b: 1, size: 16, ans: 1 }) + t(240, 84, '예) 워크넷', { a: 'm', size: 13, c: C.sub, ans: 1 });
+      s += t(240, 62, '고용 서비스', { a: 'm', b: 1, size: 16, ans: 1 }) + t(240, 84, '예) 고용24', { a: 'm', size: 13, c: C.sub, ans: 1 });
       s += arrow(84, 72, 154, 72, { both: 1, w: 2 }) + arrow(326, 72, 388, 72, { both: 1, w: 2 });
       s += line(16, 132, 464, 132, { c: C.edge, w: 1.2 });
       s += t(16, 154, '고용보험', { a: 's', b: 1, size: 16, c: C.blue, ans: 1 }) + t(96, 154, '— 실직에 대비하는 보험', { a: 's', size: 13, c: C.sub });
@@ -480,7 +482,7 @@ var FIGS = (function () {
     } },
 
   acc: { cards: ['대표 사고와 대책'],
-    cap: '현장에서 가장 많은 3가지 사고 — 추락 · 협착 · 전도와 막는 법',
+    cap: '현장에서 가장 많은 3가지 사고 — 떨어짐(추락) · 끼임(협착) · 넘어짐(전도)과 막는 법',
     draw: function () {
       var s = '';
       function panel(x, name, fix1, fix2, c) {
@@ -489,9 +491,9 @@ var FIGS = (function () {
           box(x + 8, 188, 132, 66, { fill: C.greenL, c: C.green, r: 8, w: 1.2 }) +
           t(x + 74, 210, fix1, { a: 'm', size: 13, b: 1, ans: c === 1 }) + t(x + 74, 234, fix2, { a: 'm', size: 13, b: 1, ans: c === 2 });
       }
-      s += panel(10, '추락', '작업발판 설치', '+ 안전모 착용', 2);
-      s += panel(166, '협착(끼임)', '방호덮개', '수리 땐 전원 끄기', 2);
-      s += panel(322, '전도(넘어짐)', '물기·기름 제거', '정리정돈', 0);
+      s += panel(10, '떨어짐(추락)', '작업발판 설치', '+ 안전모 착용', 2);
+      s += panel(166, '끼임(협착)', '방호덮개', '수리 땐 전원 끄기', 2);
+      s += panel(322, '넘어짐(전도)', '물기·기름 제거', '정리정돈', 0);
       /* 추락: 높은 발판 끝에서 떨어지는 사람 */
       s += box(22, 70, 64, 10, { fill: C.grayM, r: 2, w: 1.2 }) + line(30, 80, 30, 176, { w: 1.6, c: C.sub }) + line(78, 80, 78, 176, { w: 1.6, c: C.sub });
       s += F.g(person(0, 0, 0.8, C.red, C.redL), { x: 118, y: 150, r: 35 });
@@ -531,11 +533,11 @@ var FIGS = (function () {
       return F.svg(480, 224, s);
     } },
 
-  nosa: { cards: ['노사 관계란', '노동조합 · 노사정위원회'],
-    cap: '노사 관계 — 근로자(노)와 사용자(사)는 대등한 협력 관계, 정부까지 셋이 모이면 노사정위원회',
+  nosa: { cards: ['노사 관계란', '노동조합 · 경제사회노동위원회'],
+    cap: '노사 관계 — 근로자(노)와 사용자(사)는 대등한 협력 관계, 정부까지 모여 협의하는 곳이 경제사회노동위원회(옛 노사정위원회)',
     draw: function () {
       var s = F.poly([[240, 60], [96, 196], [384, 196]], { close: 1, fill: '#f8fafc', c: C.grayM, w: 1.6, dash: '6 5' });
-      s += t(240, 150, '노사정위원회', { a: 'm', b: 1, size: 15, c: C.purple }) + t(240, 172, '셋이 모여 협의', { a: 'm', size: 13, c: C.sub });
+      s += t(240, 150, '경제사회노동위원회', { a: 'm', b: 1, size: 14, c: C.purple }) + t(240, 172, '함께 모여 협의', { a: 'm', size: 13, c: C.sub });
       s += circle(240, 52, 38, { fill: C.purpleL, c: C.purple, w: 2 }) + t(240, 44, '정', { a: 'm', b: 1, size: 20, c: C.purple }) +
         t(240, 68, '정부', { a: 'm', size: 13, ans: 1 });
       s += circle(96, 196, 40, { fill: C.blueL, c: C.blue, w: 2 }) + t(96, 188, '노', { a: 'm', b: 1, size: 20, c: C.blue }) +

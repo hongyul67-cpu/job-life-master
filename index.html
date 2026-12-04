@@ -337,6 +337,8 @@ var UNITS = window.UNITS;
 var TOPICS = {};                 // id → {topic, unit}
 UNITS.forEach(function(u){ u.topics.forEach(function(t){ TOPICS[t.id]={t:t,u:u}; }); });
 var ALL_TOPICS = [];
+/* 단원 이름표 — 「참고」 단원(2022 교과서에 없음)은 번호 대신 참고로 */
+function unitNo(u){ return u.ref ? "참고 · 2022 교과서에는 없음" : "단원 "+u.no; }
 UNITS.forEach(function(u){ u.topics.forEach(function(t){ ALL_TOPICS.push(t); }); });
 
 var LS_LEARN="jlm_learn_v1", LS_BEST="jlm_best_v1";
@@ -429,7 +431,7 @@ function openBoard(){
              run:{ kind:"lesson", deck:u.idx.map(function(i){ return ALL[i]; }) } };
   });
   menu.push({ icon:"📚", wide:true, title:"전체 이어서 ("+ALL.length+"장)",
-    desc:"단원 Ⅰ부터 Ⅵ까지 순서대로 진행합니다.",
+    desc:"단원 Ⅰ부터 Ⅵ까지, 마지막에 참고 단원(기업과 산업 활동)까지 순서대로 진행합니다.",
     run:{ kind:"lesson", deck:ALL } });
   menu.push({ icon:"⬜", wide:true, title:"빈 칠판",
     desc:"슬라이드 없이 판서만. 근로계약이나 조직도를 직접 그려 설명할 때.",
@@ -437,7 +439,7 @@ function openBoard(){
   BoardPro.open({
     title:"📽️ 성공적인 직업생활 · 수업 슬라이드",
     sub:"요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>"+
-        "요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다. 교과 "+DECK.length+"단원 · 슬라이드 "+ALL.length+"장.",
+        "요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다. 교과 6단원(2022 개정) + 참고 1 · 슬라이드 "+ALL.length+"장.",
     menu: menu
   });
 }
@@ -494,7 +496,7 @@ function renderHome(){
   // 종합시험 — 전 단원에서 20문항 (규약 §2)
   h+='<button class="examcard" onclick="startExam()">'+
      '<div class="t">🧪 종합시험 (20문항)</div>'+
-     '<div class="d">6개 단원 전체에서 20문항. 푸는 동안에는 정답·해설을 알려주지 않고, '+
+     '<div class="d">단원 Ⅰ~Ⅵ 전체에서 20문항(참고 단원은 빼고). 푸는 동안에는 정답·해설을 알려주지 않고, '+
      '끝나면 <b>오답노트</b>와 함께 채점해 줍니다.</div></button>';
 
   h+='<div class="units">';
@@ -502,7 +504,7 @@ function renderHome(){
     var p=topicProgress(u);
     h+='<button class="ucard" onclick="renderUnit(\''+u.key+'\')">'+
        '<span class="ic">'+u.icon+'</span>'+
-       '<span class="m"><span class="no">단원 '+u.no+'</span>'+
+       '<span class="m"><span class="no">'+unitNo(u)+'</span>'+
        '<span class="ti">'+u.title+'</span>'+
        '<span class="de">'+u.desc+'</span></span>'+
        '<span class="rt"><span class="ring"><b>'+p.done+'</b>/'+p.total+'</span>'+
@@ -539,7 +541,7 @@ function renderHome(){
 function renderUnit(key){
   var u=UNITS.filter(function(x){return x.key===key;})[0];
   stack=[renderHome];
-  setCrumb(u.icon,"단원 "+u.no+". "+u.title,u.desc);
+  setCrumb(u.icon,(u.ref?"참고 · ":"단원 "+u.no+". ")+u.title,u.desc);
   var h='<div class="tlist">';
   u.topics.forEach(function(t){
     var b=best[t.id], lrn=learned[t.id];
@@ -574,7 +576,7 @@ function startLearn(id){
   stack=[renderHome, function(){renderUnit(u.key);}];
   // 페이지 = [intro] + learn 카드들
   LrnState={ id:id, t:t, u:u, pages:t.learn.length+1, i:0, seen:{} };
-  setCrumb("📖",t.title,"배우기 · "+u.no+"단원");
+  setCrumb("📖",t.title,"배우기 · "+unitNo(u));
   renderLearn();
 }
 function blockHTML(c){
@@ -653,7 +655,8 @@ function shuffleArr(a){ a=a.slice();
   return a; }
 /* 주제를 돌아가며 뽑아 한 단원에 쏠리지 않게 한다 */
 function pickExamQs(n){
-  var buckets=ALL_TOPICS.map(function(t){
+  /* 2022 교과서에 없는 「참고」 단원(ref:true)은 종합시험에서 뺀다 */
+  var buckets=ALL_TOPICS.filter(function(t){ return !TOPICS[t.id].u.ref; }).map(function(t){
     return shuffleArr(t.quiz).map(function(q){ return {q:q, topic:t}; });
   });
   buckets=shuffleArr(buckets);
@@ -689,7 +692,7 @@ var T=null;
 function startTest(id){
   var t=TOPICS[id].t, u=TOPICS[id].u;
   stack=[renderHome, function(){renderUnit(u.key);}];
-  setCrumb("🎯",t.title,"테스트 · "+u.no+"단원");
+  setCrumb("🎯",t.title,"테스트 · "+unitNo(u));
   // 보기 셔플
   var qs=t.quiz.map(function(q){
     var idx=q.opts.map(function(_,i){return i;});
@@ -821,7 +824,7 @@ function renderResult(correct,total,stars,dur,R){
   var u=T.u, t=T.t, pct=Math.round(correct/total*100);
   stack = T.exam ? [renderHome] : [renderHome, function(){renderUnit(u.key);}];
   if(T.exam) setCrumb("🧪","종합시험 결과","전 단원 "+total+"문항");
-  else setCrumb("🎯",t.title+" 결과",u.no+"단원");
+  else setCrumb("🎯",t.title+" 결과",unitNo(u));
   var msg = stars>=3?"완벽합니다. 이 주제는 마스터했어요!":(pct>=60?"잘했어요. 틀린 것만 다시 보면 완벽!":"괜찮아요. 배우기로 한 번 더 훑어봐요.");
   var h='<div class="result">'+
     '<div class="big" id="bigScore">0</div><div class="lab">점 (100점 만점)</div>'+
