@@ -472,6 +472,10 @@ function openBoard(){
              desc:"슬라이드 "+u.idx.length+"장 · "+ALL[u.idx[0]].t,
              run:{ kind:"lesson", deck:u.idx.map(function(i){ return ALL[i]; }) } };
   });
+  const requested = Number(new URLSearchParams(location.search).get('board'));
+  if(Number.isInteger(requested) && requested>0 && requested<=ALL.length){
+    menu.unshift({icon:'📍',wide:true,title:'이번 주 강의 · '+requested+'장',desc:ALL[requested-1].t,run:{kind:'lesson',deck:ALL.slice(requested-1)}});
+  }
   menu.push({ icon:"📚", wide:true, title:"전체 이어서 ("+ALL.length+"장)",
     desc:"단원 Ⅰ부터 Ⅵ까지, 마지막에 참고 단원(기업과 산업 활동)까지 순서대로 진행합니다.",
     run:{ kind:"lesson", deck:ALL } });
@@ -536,6 +540,7 @@ function renderHome(){
      '</div>';
 
   // 종합시험 — 전 단원에서 20문항 (규약 §2)
+  h+='<details class="lesson-files" style="margin:14px 0"><summary style="padding:10px 0;cursor:pointer;font-weight:750">주차별 인쇄 자료와 연계 수업</summary><div style="display:flex;gap:6px;flex-wrap:wrap"><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w01.html">1주 · 작업 흐름과 담당자 지도</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w02.html">2주 · 자재 담당 확인 질문</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w03.html">3주 · 작업·검사 역할 비교표</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w04.html">4주 · 출고 전 점검 카드</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w05.html">5주 · 역할별 업무와 인계 판단 파일</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w06.html">6주 · 사실·미확인 구분표</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w07.html">7주 · 세 가지 인계 질문</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w08.html">8주 · 회신 반영 인계 메모</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w09.html">9주 · 담당·기한이 있는 조치표</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w10.html">10주 · 교대 인수인계 답안 파일</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w11.html">11주 · 이해관계자 카드</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w12.html">12주 · 행동 대안과 근거표</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w13.html">13주 · 동료 대응 이유서</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w14.html">14주 · 정보 공유 확인 메모</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w15.html">15주 · 윤리 판단 수정 기록</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w16.html">16주 · 상황별 행동 이유서</a><a style="display:block;padding:10px;border-radius:8px;color:#174665;background:#edf5f9" href="handout/w17.html">17주 · 개인 윤리 판단과 최종 인계문</a></div><p>관련 과목 · <a href="https://hongyul67-cpu.github.io/links-master/semester/industry.html">공업 일반</a> · <a href="https://hongyul67-cpu.github.io/links-master/semester/interview.html">취업 면접</a></p></details>';
   h+='<p><a class="ucard" href="work-roles.html">1~2차시 · 제조 현장 업무와 역할 수업 및 파일 과제</a></p>';
   h+='<p><a class="ucard" href="handover.html">3~5차시 · 교대 인수인계 메모 수업 및 파일 과제</a></p>';
   h+='<p><a class="ucard" href="work-ethics.html">6~7차시 · 직업윤리 판단과 이유 수업 및 파일 과제</a></p>';
@@ -1003,5 +1008,16 @@ renderHome();
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script>
+window.addEventListener('load',()=>{
+ const b=Number(new URLSearchParams(location.search).get('board'));
+ if(Number.isInteger(b) && b>0 && b<=(window.LESSON||[]).length && window.BoardPro){
+   openBoard();
+   const item=document.querySelector('#bp-grid button[data-k="0"]');
+   if(item && item.textContent.includes('이번 주 강의')) item.click();
+ }
+});
+</script>
 </body>
 </html>
