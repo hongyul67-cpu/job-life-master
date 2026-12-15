@@ -35,3 +35,10 @@ section,header{padding:13px}
 .wl-quick button{width:100%}
 }
 }
+
+/* 인쇄(A4 활동지 포함)에서도 작업 흐름도를 화면처럼 가로 한 줄로 그린다 */
+@media print {
+.wl-flow{display:flex;align-items:stretch;gap:16px;margin:.6em 0}
+.wl-flow div{flex:1;border:1px solid #6d8793;border-radius:6px;padding:5px 7px;position:relative;break-inside:avoid}
+.wl-flow div:not(:last-child):after{content:"→";position:absolute;right:-14px;top:calc(50% - .8em)}
+}
