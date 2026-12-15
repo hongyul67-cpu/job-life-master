@@ -285,7 +285,7 @@ var FIGS = (function () {
     } },
 
   ncs10: { cards: ['10대 직업기초능력'],
-    cap: 'NCS 10대 직업기초능력 — 어느 직업에서나 쓰이는 기본기',
+    cap: '교재의 NCS 10대 직업기초능력 — 어느 직업에서나 쓰이는 기본기',
     draw: function () {
       var names = ['의사소통', '수리', '문제해결', '자기개발', '자원관리', '대인관계', '정보', '기술', '조직이해', '직업윤리'];
       var cx = 240, cy = 152, s = circle(cx, cy, 58, { fill: C.greenL, c: C.green, w: 2 }) +
@@ -416,14 +416,14 @@ var FIGS = (function () {
     } },
 
   wage: { cards: ['수당 규칙'],
-    cap: '알바 수당 규칙 — 야간 22~06시는 50% 더 · 8시간 일하면 1시간 이상 휴게 · 주 15시간 이상 만근이면 주휴 (근무 시간은 예시)',
+    cap: '18세 미만 야간근로 원칙 금지. 주휴 예시는 4주 평균 주 소정근로시간 15시간 이상, 소정근로일 개근 기준',
     draw: function () {
       var x0 = 40, x1 = 440, px = (x1 - x0) / 24, s = t(16, 22, '① 야간수당', { a: 's', b: 1, size: 15, c: C.purple });
       s += box(x0, 38, x1 - x0, 26, { fill: C.grayL, c: C.grayM, r: 3, w: 1.2 });
       s += box(x0, 38, 6 * px, 26, { fill: C.purpleL, c: C.purple, r: 3, w: 1.4 }) + box(x0 + 22 * px, 38, 2 * px, 26, { fill: C.purpleL, c: C.purple, r: 3, w: 1.4 });
       [0, 6, 12, 18, 22, 24].forEach(function (h) { s += t(x0 + h * px, 78, h + '시', { a: 'm', size: 13, c: h === 6 || h === 22 ? C.purple : C.sub, b: h === 6 || h === 22 }); });
-      s += t(112, 22, '밤 10시 ~ 아침 6시 → 통상임금의', { a: 's', size: 13 });
-      s += t(326, 22, '50% 더', { a: 's', size: 13, b: 1, c: C.purple, ans: 1 });
+      s += t(112, 22, '상시 5인 이상 · 통상임금 기준', { a: 's', size: 13 });
+      s += t(326, 22, '50% 이상 가산', { a: 's', size: 13, b: 1, c: C.purple, ans: 1 });
       /* ② 휴게 */
       s += t(16, 108, '② 휴게시간', { a: 's', b: 1, size: 15, c: C.green });
       for (var k = 0; k < 9; k++) {
@@ -440,7 +440,7 @@ var FIGS = (function () {
         s += t(x + 19, 210, d, { a: 'm', size: 13, b: 1 }) + t(x + 19, 229, work ? '3h' : (rest ? '유급' : ''), { a: 'm', size: 13, c: rest ? C.orange : C.sub, b: rest });
       });
       s += t(356, 208, '주', { a: 's', size: 13 }) + t(372, 208, '15', { a: 's', size: 13, b: 1, ans: 1 }) + t(392, 208, '시간 이상', { a: 's', size: 13 });
-      s += t(356, 228, '+ 만근 → 유급 휴일', { a: 's', size: 13, b: 1, c: C.orange });
+      s += t(356, 228, '소정근로일 개근', { a: 's', size: 13, b: 1, c: C.orange });
       return F.svg(480, 256, s);
     } },
 
@@ -454,7 +454,7 @@ var FIGS = (function () {
       s += arrow(84, 72, 154, 72, { both: 1, w: 2 }) + arrow(326, 72, 388, 72, { both: 1, w: 2 });
       s += line(16, 132, 464, 132, { c: C.edge, w: 1.2 });
       s += t(16, 154, '고용보험', { a: 's', b: 1, size: 16, c: C.blue, ans: 1 }) + t(96, 154, '— 실직에 대비하는 보험', { a: 's', size: 13, c: C.sub });
-      var st = [['일할 때', '보험 가입', C.blueL, C.blue], ['실직', '', C.redL, C.red], ['실업급여', '일정 기간 지원', C.greenL, C.green], ['재취업', '알선 · 직업훈련', C.greenL, C.green]];
+      var st = [['일할 때', '보험 가입', C.blueL, C.blue], ['실직', '', C.redL, C.red], ['실업급여', '요건 심사 후', C.greenL, C.green], ['재취업', '알선 · 직업훈련', C.greenL, C.green]];
       st.forEach(function (d, i) {
         var x = 16 + i * 116;
         s += box(x, 172, 100, 60, { fill: d[2], c: d[3], r: 10 }) + t(x + 50, d[1] ? 192 : 202, d[0], { a: 'm', b: 1, size: 15 }) +
@@ -465,24 +465,24 @@ var FIGS = (function () {
     } },
 
   unemp: { cards: ['실업급여, 아무나 받나?'],
-    cap: '실업급여를 받으려면 — 세 가지를 모두 채워야 한다',
+    cap: '구직급여의 주요 심사 항목 예시 (일반 상용직)',
     draw: function () {
-      var q = [['고용보험 가입 사업장에서 일했나?', '받을 수 없다'], ['회사 사정으로 그만두었나?', '스스로 그만두면 원칙적으로 ✕'], ['일할 뜻·능력이 있는데 아직 못 구했나?', '받을 수 없다']];
+      var q = [['피보험 단위기간 요건을 충족했나?', '받을 수 없다'], ['이직 사유에 따른 제한이 없는가?', '이직 사유 확인'], ['미취업·근로 의사와 능력·구직 노력은?', '받을 수 없다']];
       var s = '';
       q.forEach(function (d, i) {
         var y = 18 + i * 76;
         s += box(12, y, 284, 50, { fill: C.blueL, c: C.blue, r: 10 }) + t(154, y + 25, d[0], { a: 'm', size: 14, b: 1 });
         s += arrow(298, y + 25, 338, y + 25, { c: C.red, w: 1.8, head: 8 }) + t(318, y + 12, '아니오', { a: 'm', size: 13, c: C.red });
-        s += box(340, y + 4, 126, 42, { fill: C.redL, c: C.red, r: 8 }) + t(403, y + 25, i === 1 ? '스스로 그만둠' : d[1], { a: 'm', size: 13, b: 1, c: C.red, ans: i === 1 ? 0 : 1 });
+        s += box(340, y + 4, 126, 42, { fill: C.redL, c: C.red, r: 8 }) + t(403, y + 25, d[1], { a: 'm', size: 13, b: 1, c: C.red, ans: i === 1 ? 0 : 1 });
         s += arrow(154, y + 50, 154, y + 74, { c: C.green, w: 2, head: 9 }) + t(164, y + 63, '예', { a: 's', size: 13, b: 1, c: C.green });
       });
-      s += box(12, 246, 284, 44, { fill: C.greenL, c: C.green, r: 10, w: 2 }) + t(154, 268, '실업급여를 받을 수 있다', { a: 'm', b: 1, size: 16, c: C.green });
-      s += t(403, 268, '원칙적으로 받을 수 없다', { a: 'm', size: 13, c: C.red, ans: 1 });
+      s += box(12, 246, 284, 44, { fill: C.greenL, c: C.green, r: 10, w: 2 }) + t(154, 268, '고용센터에 수급자격 신청', { a: 'm', b: 1, size: 16, c: C.green });
+      s += t(403, 268, '요건을 다시 확인', { a: 'm', size: 13, c: C.red, ans: 1 });
       return F.svg(480, 300, s);
     } },
 
   acc: { cards: ['대표 사고와 대책'],
-    cap: '현장에서 가장 많은 3가지 사고 — 떨어짐(추락) · 끼임(협착) · 넘어짐(전도)과 막는 법',
+    cap: '현장에서 살펴볼 세 가지 사고 — 떨어짐(추락) · 끼임(협착) · 넘어짐(전도)과 막는 법',
     draw: function () {
       var s = '';
       function panel(x, name, fix1, fix2, c) {
@@ -491,8 +491,8 @@ var FIGS = (function () {
           box(x + 8, 188, 132, 66, { fill: C.greenL, c: C.green, r: 8, w: 1.2 }) +
           t(x + 74, 210, fix1, { a: 'm', size: 13, b: 1, ans: c === 1 }) + t(x + 74, 234, fix2, { a: 'm', size: 13, b: 1, ans: c === 2 });
       }
-      s += panel(10, '떨어짐(추락)', '작업발판 설치', '+ 안전모 착용', 2);
-      s += panel(166, '끼임(협착)', '방호덮개', '수리 땐 전원 끄기', 2);
+      s += panel(10, '떨어짐(추락)', '작업발판 설치', '+ 단부 안전난간', 2);
+      s += panel(166, '끼임(협착)', '방호덮개', '정비 중 재가동 방지', 2);
       s += panel(322, '넘어짐(전도)', '물기·기름 제거', '정리정돈', 0);
       /* 추락: 높은 발판 끝에서 떨어지는 사람 */
       s += box(22, 70, 64, 10, { fill: C.grayM, r: 2, w: 1.2 }) + line(30, 80, 30, 176, { w: 1.6, c: C.sub }) + line(78, 80, 78, 176, { w: 1.6, c: C.sub });
@@ -589,15 +589,15 @@ var FIGS = (function () {
     } },
 
   pay: { cards: ['내 월급', '월급에서 빠지는 것'],
-    cap: '월급 — 세전에서 4대 보험과 세금을 빼면 세후(실수령액) (막대 길이는 개념)',
+    cap: '월급 — 지급 총액에서 근로자 부담 보험료·세금 등 공제 합계를 빼면 실수령액 (막대 길이는 개념)',
     draw: function () {
-      var s = t(16, 26, '계약한 연봉 ÷', { a: 's', size: 15 }) + t(120, 26, '12', { a: 's', size: 15, b: 1, ans: 1 }) + t(144, 26, '개월 = 매달 받는 돈', { a: 's', size: 15 });
+      var s = t(16, 26, '연봉(균등) ÷', { a: 's', size: 15 }) + t(120, 26, '12', { a: 's', size: 15, b: 1, ans: 1 }) + t(144, 26, '개월 = 매달 받는 돈', { a: 's', size: 15 });
       s += t(16, 60, '세전', { a: 's', b: 1, size: 16, ans: 1 }) + box(70, 46, 390, 28, { fill: C.grayL, c: C.ink, r: 4, w: 1.4 });
       s += t(16, 104, '세후', { a: 's', b: 1, size: 16, c: C.blue, ans: 1 }) + box(70, 90, 320, 28, { fill: C.blueL, c: C.blue, r: 4, w: 1.4 }) +
         box(390, 90, 70, 28, { fill: C.redL, c: C.red, r: 4, w: 1.4, dash: '4 3' });
       s += t(230, 104, '통장에 들어오는 돈', { a: 'm', size: 13, b: 1, c: C.blue });
       s += t(425, 136, '빠지는 것', { a: 'm', size: 13, b: 1, c: C.red });
-      s += t(425, 154, '4대 보험 + 세금', { a: 'm', size: 13, c: C.red });
+      s += t(425, 154, '본인 보험료·세금 등', { a: 'm', size: 13, c: C.red });
       var ins = [['국민연금', '노후', 0], ['건강보험', '질병 · 의료', 0], ['고용보험', '실직', 1], ['산재보험', '업무상 재해', 1]];
       ins.forEach(function (d, i) {
         var x = 16 + i * 114;
